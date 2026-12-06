@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
@@ -10,8 +10,9 @@
 
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/settings.css">
-    <link rel="stylesheet" href="/css/theme.css">
+
     <script src="/js/theme.js"></script>
+    <link rel="stylesheet" href="/css/theme.css">
     <link rel="stylesheet" href="/css/custom-cursor.css">
     <script src="/js/custom-cursor.js" defer></script>
 </head>
@@ -35,10 +36,6 @@
 
             <a href="/dashboard" class="nav-item">
                 <span>▣</span><span>Dashboard</span>
-            </a>
-
-            <a href="#" class="nav-item">
-                <span>✦</span><span>AI Coach</span>
             </a>
 
             <a href="/problems-page" class="nav-item">
@@ -82,6 +79,7 @@
             </div> -->
 
             <div class="top-user">
+                <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">☀</button>
 
                 <!-- <div class="notification">
                     ♧
@@ -123,6 +121,26 @@
             </div>
 
 
+            <!-- Appearance -->
+            <section class="settings-card appearance-panel" aria-labelledby="appearance-title">
+                <div class="settings-card-heading">
+                    <div class="settings-heading-icon">◐</div>
+                    <div>
+                        <h2 id="appearance-title">Appearance</h2>
+                        <p>Choose the theme used across your DSA workspace.</p>
+                    </div>
+                </div>
+                <div class="appearance-options" role="radiogroup" aria-label="Color theme">
+                    <label class="appearance-option" aria-checked="true">
+                        <input type="radio" name="appearanceTheme" value="light" checked>
+                        <span aria-hidden="true">☀</span><span>Light Mode</span>
+                    </label>
+                    <label class="appearance-option" aria-checked="false">
+                        <input type="radio" name="appearanceTheme" value="dark">
+                        <span aria-hidden="true">☾</span><span>Dark Mode</span>
+                    </label>
+                </div>
+            </section>
             <!-- Profile -->
             <section class="settings-card profile-panel">
 

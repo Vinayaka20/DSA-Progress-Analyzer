@@ -1,10 +1,9 @@
+
 package com.vinayaka.dsa.entity;
 
 import jakarta.persistence.*;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import jakarta.persistence.*;
 import java.util.Set;
-import com.vinayaka.dsa.entity.Problem;
 
 @Entity
 @Table(name = "users")
@@ -20,9 +19,17 @@ public class User {
     @Column(unique = true, nullable = false)
     private String email;
 
-    @Column(nullable = false)
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @Column(nullable = false)
     private String password;
+
+    @ManyToMany
+    @JoinTable(
+        name = "user_solved_problems",
+        joinColumns = @JoinColumn(name = "user_id"),
+        inverseJoinColumns = @JoinColumn(name = "problem_id")
+    )
+    private Set<Problem> solvedProblems;
 
     public User() {
     }
@@ -31,22 +38,6 @@ public class User {
         this.name = name;
         this.email = email;
         this.password = password;
-    }
-
-    @ManyToMany
-    @JoinTable(
-            name = "user_solved_problems",
-            joinColumns = @JoinColumn(name = "user_id"),
-            inverseJoinColumns = @JoinColumn(name = "problem_id")
-    )
-    private Set<Problem> solvedProblems;
-
-    public Set<Problem> getSolvedProblems() {
-        return solvedProblems;
-    }
-
-    public void setSolvedProblems(Set<Problem> solvedProblems) {
-        this.solvedProblems = solvedProblems;
     }
 
     public Long getId() {
@@ -79,5 +70,13 @@ public class User {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public Set<Problem> getSolvedProblems() {
+        return solvedProblems;
+    }
+
+    public void setSolvedProblems(Set<Problem> solvedProblems) {
+        this.solvedProblems = solvedProblems;
     }
 }

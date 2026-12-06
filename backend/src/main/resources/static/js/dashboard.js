@@ -59,7 +59,11 @@ document.addEventListener("DOMContentLoaded", () => {
                                 easy ? easy.solvedCount : 0,
                                 medium ? medium.solvedCount : 0,
                                 hard ? hard.solvedCount : 0
-                            ]
+                            ],
+                            backgroundColor: ["#34b88a", "#f0a34a", "#ef6b7b"],
+                            borderColor: getComputedStyle(document.documentElement).getPropertyValue("--theme-surface").trim() || "#ffffff",
+                            borderWidth: 3,
+                            hoverOffset: 5
                         }]
                     },
 
@@ -109,7 +113,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
                             datasets: [{
                                 label: "Problems Solved",
-                                data: values
+                                data: values,
+                                backgroundColor: "rgba(139, 92, 246, 0.82)",
+                                hoverBackgroundColor: "#a78bfa",
+                                borderRadius: 7,
+                                borderSkipped: false
                             }]
                         },
 

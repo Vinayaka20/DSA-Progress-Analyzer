@@ -34,3 +34,16 @@ build/
 
 src/main/resources/application.properties
 !.mvn/wrapper/maven-wrapper.properties
+
+# Local configuration and secrets
+application.properties
+application-*.properties
+!.gitkeep
+
+# IDE files
+.vscode/
+*.iml
+
+# Build output
+build/
+out/
